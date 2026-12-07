@@ -1,0 +1,44 @@
+
+
+.theme-public-service-light {
+  color-scheme: light;
+  --bg-table-band: #e8edee;
+  --bg-primary: #f0f4f5;
+  --bg-secondary: #ffffff;
+  --bg-hover: #e8edee;
+  --bg-active: #d8dde0;
+  --bg-overlay: rgba(33, 43, 50, 0.5);
+  --text-primary: #212b32;
+  --text-secondary: #4c6272;
+  --text-disabled: #687c89;
+  --text-inverse: #ffffff;
+  --text-on-accent: #ffffff;
+  --border: #d8dde0;
+  --border-strong: #4c6272;
+  --accent: #005eb8;
+  --accent-hover: #003087;
+  --accent-muted: #e5eff8;
+  --accent-subtle: rgba(0, 94, 184, 0.06);
+  --blue-muted: #e5eff8;
+  --green: #007f3b;
+  --green-fg: #00652f;
+  --green-muted: #e4f4ea;
+  --red: #d5281b;
+  --red-fg: #b21d12;
+  --red-muted: #fbe9e7;
+  --yellow-fg: #212b32;
+  --yellow-muted: #fff2cb;
+  --orange-fg: #834600;
+  --purple: #330072;
+  --purple-fg: var(--purple);
+  --purple-muted: #f0eafa;
+  --rose: #98245a;
+  --rose-fg: var(--rose);
+  --rose-muted: #faeaf1;
+  --teal: #00646d;
+  --teal-fg: var(--teal);
+  --teal-muted: #e0f3f4;
+  --shadow-sm: 0 1px 2px rgba(33, 43, 50, 0.12);
+  --shadow-md: 0 2px 6px rgba(33, 43, 50, 0.16);
+  --shadow-lg: 0 4px 12px rgba(33, 43, 50, 0.2);
+}
