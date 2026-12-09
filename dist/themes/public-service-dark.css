@@ -1,0 +1,43 @@
+
+
+.theme-public-service-dark {
+  color-scheme: dark;
+  --bg-table-band: #1b2f3d;
+  --bg-primary: #0b1a26;
+  --bg-secondary: #13232f;
+  --bg-hover: #203646;
+  --bg-active: #2f4555;
+  --bg-overlay: rgba(0, 0, 0, 0.65);
+  --text-primary: #f0f4f5;
+  --text-secondary: #aeb7bd;
+  --text-disabled: #81909a;
+  --text-inverse: #0b1a26;
+  --text-on-accent: #0b1a26;
+  --border: #2f4555;
+  --border-strong: #8198a7;
+  --accent: #41b6e6;
+  --accent-hover: #8dd8f4;
+  --accent-muted: #173748;
+  --accent-subtle: rgba(65, 182, 230, 0.08);
+  --blue-muted: #173748;
+  --green: #68cb96;
+  --green-fg: var(--green);
+  --green-muted: #173c2b;
+  --red: #ff958b;
+  --red-fg: var(--red);
+  --red-muted: #412a2b;
+  --yellow-fg: #ffd36c;
+  --yellow-muted: #3a3222;
+  --orange: #fb923c;
+  --orange-fg: #ffc488;
+  --orange-muted: rgba(251, 146, 60, 0.15);
+  --purple: #c7a9ed;
+  --purple-fg: var(--purple);
+  --purple-muted: #302c42;
+  --rose: #f3a2c5;
+  --rose-fg: var(--rose);
+  --rose-muted: #402b39;
+  --teal: #78d6d5;
+  --teal-fg: var(--teal);
+  --teal-muted: #173b3c;
+}
