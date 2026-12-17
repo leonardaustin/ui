@@ -1,0 +1,162 @@
+# @leonardaustin/ui rulebook
+
+Use the rule ID in a development warning to find the relevant component contract. See the [examples](https://ui.leonardaustin.com/) and [migration guide](https://github.com/leonardaustin/ui/blob/main/dist/MIGRATING-1.0.md) for code.
+
+**Enforcement** uses **S** for a structured slot or component, **X** for a context default, **T** for TypeScript, **W** for a development warning, **L** for ESLint or Stylelint and **D** for guidance. Each entry lists the checks and design features that support the rule. Some choices, such as whether a label describes the action, still need human judgement.
+
+## Page layout
+
+| ID                     | Rule                                                                                                                                                                   | Enforcement |
+| ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
+| <a id="p1"></a>P1 · R1 | Give a table-led page a full-bleed `TablePage` outside any `Card`.                                                                                                     | S W L       |
+| <a id="p2"></a>P2      | Use `Page` for a routed page. Choose `narrow`, `default` or `full` for `width`. The library owns header spacing and margins. Specify `direction` on `SplitPaneLayout`. | S T W L     |
+| <a id="p3"></a>P3      | Let the page title provide the only h1. Supply a title for each section and avoid raw heading tags.                                                                    | S W L       |
+| <a id="p4"></a>P4      | Keep the header mounted during loading, error and empty states. Use `Page.state` or `DataState` for the changing content.                                              | S W L       |
+| <a id="p5"></a>P5      | Give `Page` a string `title`. Use `description`, `status`, `meta`, `back` and `tabs` for context. Reserve `primaryAction`, `secondaryActions` and `menu` for actions.  | S T W       |
+| <a id="p6"></a>P6      | Group related content in `PageSection` with a required `title` and optional `description` and `actions`.                                                               | S T L       |
+| <a id="p7"></a>P7      | Nest sections and cards in reading order. The library derives heading levels from their parents.                                                                       | X T L       |
+| <a id="p8"></a>P8      | Put key metrics under the header in `MetricGrid`. Supply `items` for two to four metrics per row.                                                                      | S W         |
+| <a id="p9"></a>P9      | Use layout primitives. Specify `gap` on `Stack`, `Inline` and `Grid`, plus `columns` on `Grid`. Avoid utility classes.                                                 | T W L       |
+| <a id="p10"></a>P10    | Use `Page.tabs` for deep links, `Tabs` for local panels and `Toolbar.view` for a short mode switch with up to four options.                                            | S D         |
+| <a id="p11"></a>P11    | Give detail and edit pages a `back` link to the parent view.                                                                                                           | S           |
+
+## Tables
+
+| ID                     | Rule                                                                                                                                                                                            | Enforcement |
+| ---------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
+| <a id="t1"></a>T1 · R3 | A table inside a `Card` automatically gains inset spacing and stripes and loses its outer frame. Leave framing to the surface.                                                                  | X L         |
+| <a id="t2"></a>T2      | Declare a `kind` for every column and exactly one `primary`. Use `value` for standard kinds. A `custom` cell needs `render` and `reason`. The library handles alignment and numeric typography. | T W L       |
+| <a id="t3"></a>T3      | Link the primary cell through `getRowHref`. Use `onRowClick` for in-place details and mark interactive columns `interactive`.                                                                   | S T         |
+| <a id="t4"></a>T4      | Supply `rowActions(row)`. The first action appears inline and the rest go in the overflow menu. The table names actions for the row.                                                            | S T         |
+| <a id="t5"></a>T5      | Set `state` to `loading`, `error` or `ready`. Supply `error` and `onRetry` on failure. Keep the toolbar and header mounted while the table displays skeleton rows.                              | S T W L     |
+| <a id="t6"></a>T6      | Supply `empty` with an icon and a title naming the resource. Set `filtered` and `emptyFiltered` for a distinct no-matches message.                                                              | T W         |
+| <a id="t7"></a>T7      | Share one column list across `groups`. Give each group an ID, title, rows and optional count. Leave irrelevant values empty.                                                                    | S W D       |
+| <a id="t8"></a>T8      | Sorting hides for known totals of three or fewer. For paginated data, pair `sort` with `onSortChange`, update the URL and sort and filter on the server before pagination.                      | X T W       |
+| <a id="t9"></a>T9      | Set `pagination` on `ResourceTable` or `TablePage.table` in offset or cursor mode. Avoid separate pagers. More than 100 rows without pagination triggers a warning.                             | S W L       |
+| <a id="t10"></a>T10    | Pair `selection` with `getRowId` and provide `bulkActions`. On `TablePage` the bulk bar replaces the toolbar and keeps the page header.                                                         | S T W       |
+| <a id="t11"></a>T11    | Name each table with `caption` or `aria-label`. `TablePage` supplies its title by default.                                                                                                      | T W         |
+| <a id="t12"></a>T12    | Use `Table` for structured markup, `variant="log"` for logs and `ProseContent` for tables within prose.                                                                                         | S L         |
+
+## Cards and surfaces
+
+| ID                     | Rule                                                                                                                   | Enforcement |
+| ---------------------- | ---------------------------------------------------------------------------------------------------------------------- | ----------- |
+| <a id="c1"></a>C1 · R5 | Give every `Card` a non-empty string `title`. Use `description`, `count`, `icon` and `actions` to complete its header. | T W L       |
+| <a id="c2"></a>C2      | Put actions in the card header through `actions`. Use `view` or `legend` for chart controls. Avoid nested cards (C4).  | S W         |
+| <a id="c3"></a>C3      | Use `Tile` with a title and either `href` or `onClick` for clickable content. Never wrap a card in a link.             | S T W L     |
+| <a id="c4"></a>C4      | Avoid nested surfaces. Use a section inside a card or overlay. Tables, disclosures and alerts adapt to their parent.   | X W L       |
+| <a id="c5"></a>C5      | Leave body padding and gaps to `Card`. Group related fields with `FormSection`.                                        | T L         |
+| <a id="c6"></a>C6      | Put charts in titled cards with the legend in the header.                                                              | S D         |
+
+## Navigation and tabs
+
+| ID                     | Rule                                                                                                                                     | Enforcement |
+| ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
+| <a id="n1"></a>N1 · R4 | Give every `Tabs` and `NavTabs` item a Lucide icon.                                                                                      | T W         |
+| <a id="n2"></a>N2      | Pass numeric counts through `count`. Keep labels free of counts and use the navigation item's badge spec where available.                | T L         |
+| <a id="n3"></a>N3      | Name `Tabs` and `NavTabs` with `aria-label`.                                                                                             | T W         |
+| <a id="n4"></a>N4      | Include an icon on each `TopBar` and `Sidebar` navigation item.                                                                          | T W         |
+| <a id="n5"></a>N5      | Navigate with `href` on a link or button. Use `LinkProvider` or `renderLink` to adapt router links and preserve normal anchor behaviour. | T W L       |
+| <a id="n6"></a>N6      | Configure app navigation through `AppShell.navSections` and supply `currentPath`.                                                        | T W L       |
+
+## Forms and controls
+
+| ID                     | Rule                                                                                                                                                                                                 | Enforcement |
+| ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
+| <a id="f1"></a>F1 · R2 | Put labelled filter specs in `Toolbar.filters` on the right. The toolbar supplies `kind="filter"` to `Select`. Use `search`, `view`, `summary` and `actions` for their respective controls.          | S X T W L   |
+| <a id="f2"></a>F2      | Omit synthetic “All” and “Any” options. Clear a single filter with `""` or a multiple filter with `[]`.                                                                                              | S L         |
+| <a id="f3"></a>F3      | Show active URL filters as clearable `FilterChip`s. The toolbar creates these for filter specs.                                                                                                      | S W         |
+| <a id="f4"></a>F4      | Use `Form` with `onSubmit`, `actions` and an optional `errorSummary`. Give each `FormSection` a title and one or two columns. Put labels above fields.                                               | S T L       |
+| <a id="f5"></a>F5      | Provide one submit action labelled with a verb and object, such as “Save order”. Add a cancel action as needed. Let `FormActions` position them.                                                     | S W         |
+| <a id="f6"></a>F6      | Name every control, including search, date, choice and range inputs. Prefer a visible label. Use `aria-label`, `aria-labelledby` or a supported `FormField` or `SettingRow` label where appropriate. | T W L       |
+| <a id="f7"></a>F7      | Group preferences in `SettingsSection`. Each `SettingRow` names its control.                                                                                                                         | S X         |
+| <a id="f8"></a>F8      | Use `RadioPill` for one choice, `ToggleGroup` for multiple choices and `TimeRangePicker` for time ranges. Keep badges static.                                                                        | S T W       |
+| <a id="f9"></a>F9      | Use `Select kind="field"` with a form `name` for known values, `kind="filter"` for filters and `Combobox` for remote search. Control sizing comes from context.                                      | X T W L     |
+
+## Dialogs, panels and actions
+
+| ID                     | Rule                                                                                                                                                                                                                                                                 | Enforcement |
+| ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
+| <a id="d1"></a>D1      | Control overlays with `open` and `onOpenChange`. Give `Dialog` and `SideSheet` an `actions` spec with `confirm` and optional `cancel` and `secondary`. `DetailPanel` takes an action array. Keep action buttons out of the body. A standalone form owns its actions. | S T W       |
+| <a id="d2"></a>D2      | Name the action, for example “Delete order”. Avoid “Confirm”. Mark destructive actions with `tone: "danger"`.                                                                                                                                                        | T W         |
+| <a id="d3"></a>D3      | Set `loading` while work is in progress and keep the label stable.                                                                                                                                                                                                   | S L         |
+| <a id="d4"></a>D4      | Give dangerous buttons and menu actions exactly one of `confirm` or `undo`. Destructive links and submits require confirmation.                                                                                                                                      | T W         |
+| <a id="d5"></a>D5      | Use `TablePage.detail` with `DetailPanel` to inspect a record. Use `Dialog` for short edits and `SideSheet` for longer forms.                                                                                                                                        | S D         |
+| <a id="d6"></a>D6      | Choose dialog and sheet widths via `size`. Dialog rejects `className`.                                                                                                                                                                                               | T L         |
+| <a id="d7"></a>D7      | Give dialogs and sheets a `title` or `aria-label`.                                                                                                                                                                                                                   | T W         |
+| <a id="d8"></a>D8 · R6 | Keep the built-in handle visible on resizable panels, sheets and sidebars. It supports keyboard adjustment and double-click reset.                                                                                                                                   | X           |
+| <a id="d9"></a>D9      | Put alert buttons in `actions`. Inside a surface the alert renders inline.                                                                                                                                                                                           | S X         |
+| <a id="d10"></a>D10    | Give buttons a string label and pass icons via `icon`. With `hideLabel` the label supplies the accessible name and tooltip.                                                                                                                                          | X T W       |
+| <a id="d11"></a>D11    | Set `variant` on standalone buttons. Action slots derive the variant. The default button size is `sm`.                                                                                                                                                               | T W L       |
+| <a id="d12"></a>D12    | Limit each header, toolbar, card or dialog action group to one primary action.                                                                                                                                                                                       | S W L       |
+
+## Feedback and data states
+
+| ID                | Rule                                                                                                                                                                            | Enforcement |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
+| <a id="s1"></a>S1 | Give an async region to `DataState` with `status`, a render function and `data` when ready. Provide `error` and `onRetry` for failures.                                         | S T W L     |
+| <a id="s2"></a>S2 | Use `Alert` for failures, or `DataState` or `EmptyState variant="error"` with retry for failed reads. Reserve alert announcements for errors. Every `EmptyState` needs an icon. | T W L       |
+| <a id="s3"></a>S3 | Preserve the layout with table and card loading states or skeletons. Reserve spinners for inline work and buttons. Name `LoadingSpinner` with `label`.                          | X T W L     |
+| <a id="s4"></a>S4 | Design an `EmptyState` with an icon and title for every empty list. Use `size="inline"` in cards.                                                                               | T W L       |
+| <a id="s5"></a>S5 | Trigger toasts from event handlers. Show persistent problems in an inline `Alert` or `Page.alert`.                                                                              | S D         |
+| <a id="s6"></a>S6 | Use `MetricCard` for a single statistic. Set `size="sm"` for compact metrics, use one `description` and pair `bar` with `barLabel`.                                             | S T         |
+| <a id="s7"></a>S7 | Supply `icon`, `iconTone`, `valueTone` and a background `tone` for every metric. Use `"default"` for a neutral background.                                                      | T W         |
+
+## Status and colour
+
+| ID                | Rule                                                                                                                                                     | Enforcement |
+| ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
+| <a id="k1"></a>K1 | Define each state once with `defineStatuses` and render `Status` with `of` and `value`. Keep labels and tones together.                                  | S T W L     |
+| <a id="k2"></a>K2 | Use `tone` for colour. Choose a semantic name for meaning or a palette name for a category. Use `"default"` where supported.                             | T W         |
+| <a id="k3"></a>K3 | Give `Badge` a short categorical label and a `tone`. Put numbers in `count`. Use a control for interaction and `DateTime` for dates.                     | T W         |
+| <a id="k4"></a>K4 | Express meaning with tones. Avoid literal colours, CSS variables, utility classes and arbitrary style values.                                            | L           |
+| <a id="k5"></a>K5 | Keep application CSS separate. Never target `.ui-*` selectors, read `--ui-*` variables or redefine library tokens. Extend `@leonardaustin/ui/stylelint`. | L D         |
+
+## Typography and content
+
+| ID                | Rule                                                                                                                                                  | Enforcement |
+| ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
+| <a id="y1"></a>Y1 | Use `Text` for prose and title slots for headings. Text has no `weight` prop. For a theme sample, provide `ThemePreview` with `preview` and `active`. | T W L       |
+| <a id="y2"></a>Y2 | Let text inherit size and tone from cells and metadata. Avoid `size="sm"` in a table cell.                                                            | X W         |
+| <a id="y3"></a>Y3 | Present facts as `Page.meta` or `MetadataGrid` with `variant="grid"` or `"inline"`. Keep labels separate from values.                                 | S T W       |
+| <a id="y4"></a>Y4 | Put numbers in `count` and keep them out of titles and labels.                                                                                        | T L         |
+| <a id="y5"></a>Y5 | Render dates with `DateTime`. Set `showTime` for timestamps and use `EMPTY_VALUE` for missing data.                                                   | S L         |
+| <a id="y6"></a>Y6 | Format numbers, currency and percentages with `Num` or the matching column kind.                                                                      | S L         |
+| <a id="y7"></a>Y7 | Use `List` with `ListItem` for structured rows and `ProseList` for simple text.                                                                       | S T L       |
+| <a id="y8"></a>Y8 | Use sentence case for titles, field labels and column headers. Preserve proper nouns.                                                                 | L           |
+| <a id="y9"></a>Y9 | Place helper notes in the relevant `description` slot.                                                                                                | S           |
+
+## Icons
+
+| ID                | Rule                                                                                                               | Enforcement |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------ | ----------- |
+| <a id="i1"></a>I1 | For a Lucide icon prop, pass the component itself, such as `icon={Inbox}`. Leave sizing and colour to the library. | T W L       |
+| <a id="i2"></a>I2 | Supply icons for tabs, navigation, empty states and metrics. Give `AuthCard` an icon or logo.                      | T W         |
+| <a id="i3"></a>I3 | Give meaningful icons a `tone` and a text equivalent.                                                              | T L         |
+
+## Charts
+
+| ID                | Rule                                                                                                                                                                | Enforcement |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
+| <a id="g1"></a>G1 | Give each chart a descriptive `aria-label`. Name a `SparkLine` or mark it `aria-hidden` when decorative.                                                            | T W         |
+| <a id="g2"></a>G2 | Choose `Tone` or `SeriesColor` tokens. Supply `tone` for a single measure. Multiple series can follow palette order. Keep tooltips consistent with segment colours. | T W L       |
+| <a id="g3"></a>G3 | Pass data through even when empty. Set `loading` and `emptyMessage` on the chart instead of guarding it with a length check.                                        | S T L       |
+| <a id="g4"></a>G4 | Label the axes of scatter and dual-axis charts with `xLabel` and `yLabel`.                                                                                          | T W         |
+| <a id="g5"></a>G5 | Use `BarList` for ranked data and `TimeRangePicker` for range selection.                                                                                            | S W         |
+
+## Accessibility
+
+| ID                | Rule                                                                                                                                                                                                                            | Enforcement |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
+| <a id="a1"></a>A1 | Set `CodeBlock.label`, `QrCode`'s `aria-label`, `AudioPlayer.title`, icon-only `CopyButton.label` and `Breadcrumbs.homeLabel`. Give `TranscriptLine` an accessible name and a role of `customer`, `staff`, `agent` or `system`. | T W         |
+| <a id="a2"></a>A2 | Give `StatusDot` a `label` or `aria-label` so colour is never the only cue.                                                                                                                                                     | T W         |
+| <a id="a3"></a>A3 | Use library buttons, links, fields, disclosures, code blocks and metadata components in place of raw HTML. ESLint suggests a component for each tag.                                                                            | L           |
+
+## Library-wide rules
+
+| ID                | Rule                                                                                                                                                                                            | Enforcement   |
+| ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------- |
+| <a id="x1"></a>X1 | Use typed props. Avoid `style`, wrapper props and class overrides. Where supported, `className` is an escape hatch that warns in development and recommended lint. Report missing capabilities. | T W L         |
+| <a id="x2"></a>X2 | Import the package stylesheet. Its utilities and the `cn`, `tones`, `toneClasses` and `badgeColors` helpers are private.                                                                        | T L           |
+| <a id="x3"></a>X3 | Import components from `@leonardaustin/ui`. Avoid local copies or components that shadow library names. Use project import restrictions to enforce this.                                        | L (project) D |
+| <a id="x4"></a>X4 | Restrict layout `as` to `div` or `section`. Use semantic components for forms, lists and headings.                                                                                              | T L           |
