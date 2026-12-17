@@ -1,0 +1,70 @@
+{
+  "name": "@leonardaustin/ui",
+  "version": "1.1.0",
+  "description": "Reusable React component library and application shell for Leonard Austin projects.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": [
+    "*.css",
+    "**/*.css"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/leonardaustin/ui.git",
+    "directory": "ui"
+  },
+  "bugs": {
+    "url": "https://github.com/leonardaustin/ui/issues"
+  },
+  "homepage": "https://github.com/leonardaustin/ui#readme",
+  "keywords": [
+    "react",
+    "components",
+    "component-library",
+    "design-system",
+    "ui"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "dist",
+    "CHANGELOG.md"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./styles.css": "./dist/styles.css",
+    "./core.css": "./dist/core.css",
+    "./themes/*.css": "./dist/themes/*.css",
+    "./package.json": "./package.json",
+    "./AGENTS.md": "./dist/AGENTS.md",
+    "./RULEBOOK.md": "./dist/RULEBOOK.md",
+    "./MIGRATING-1.0.md": "./dist/MIGRATING-1.0.md",
+    "./eslint": {
+      "types": "./dist/eslint/index.d.ts",
+      "import": "./dist/eslint/index.js"
+    },
+    "./stylelint": {
+      "types": "./dist/stylelint/index.d.ts",
+      "import": "./dist/stylelint/index.js"
+    }
+  },
+  "peerDependencies": {
+    "eslint": "^9.0.0 || ^10.0.0",
+    "lucide-react": "^1.70.0",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4",
+    "typescript": ">=5.0"
+  },
+  "peerDependenciesMeta": {
+    "eslint": {
+      "optional": true
+    },
+    "typescript": {
+      "optional": true
+    }
+  }
+}
