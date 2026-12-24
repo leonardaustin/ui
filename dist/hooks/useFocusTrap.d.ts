@@ -1,0 +1,13 @@
+import { type RefObject } from "react";
+export declare const FOCUSABLE = "a[href], details > summary:first-of-type, button:not([disabled]), input:not([disabled]):not([type=\"hidden\"]), textarea:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex=\"-1\"])";
+/** Whether an enabled, rendered element can take sequential focus. */
+export declare const canTakeFocus: (element: HTMLElement) => boolean;
+export declare let autoFocusTarget: HTMLElement | null;
+export declare function focusLeftPanel(panel: HTMLElement): boolean | undefined;
+export declare function focusPanel(el: HTMLElement | null): void;
+export interface FocusTrapOptions {
+    initialFocusRef?: RefObject<HTMLElement | null>;
+    returnFocusRef?: RefObject<HTMLElement | null>;
+}
+/** Traps focus while active, restoring the explicit target or the opener. */
+export declare function useFocusTrap(containerRef: RefObject<HTMLElement | null>, active: boolean, { initialFocusRef, returnFocusRef }?: FocusTrapOptions): void;
