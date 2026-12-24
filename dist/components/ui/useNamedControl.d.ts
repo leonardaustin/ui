@@ -1,0 +1,14 @@
+import type { DomProps } from "../../lib/domProps";
+type Common = "name" | "value" | "disabled" | "required" | "autoFocus" | "form";
+type TextAttrs = Common | "autoComplete" | "defaultValue" | "maxLength" | "minLength" | "placeholder" | "readOnly" | "inputMode" | "spellCheck";
+type Input = React.InputHTMLAttributes<HTMLInputElement>;
+export type InputAttrs = DomProps<"input"> & Pick<Input, Common>;
+export type RadioAttrs = InputAttrs & Pick<Input, "checked" | "defaultChecked">;
+export type FileAttrs = InputAttrs & Pick<Input, "accept" | "capture" | "multiple">;
+export type TextInputAttrs = DomProps<"input"> & Pick<Input, TextAttrs | "min" | "max" | "pattern" | "step" | "list" | "multiple" | "type">;
+export type TextareaAttrs = DomProps<"textarea"> & Pick<React.TextareaHTMLAttributes<HTMLTextAreaElement>, TextAttrs | "rows" | "cols" | "wrap">;
+export declare const SettingLabelContext: import("react").Context<string | undefined>;
+export declare function useSettingLabel(label: React.ReactNode, ariaLabel?: string, labelledBy?: string): string | undefined;
+export declare function useControlName(component: string, label: React.ReactNode, ariaLabel?: string, labelledBy?: string): string | undefined;
+export declare function useNamedControl<T extends HTMLInputElement | HTMLTextAreaElement>(component: string, ref?: React.Ref<T>): React.RefCallback<T>;
+export {};
